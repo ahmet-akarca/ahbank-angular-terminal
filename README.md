@@ -2,8 +2,6 @@
 
 A responsive, real-time financial markets terminal built with **Angular 22**, **TypeScript (strict mode)**, **Sass (SCSS)**, **RxJS**, and **Vitest**.
 
-> Originally prototyped as a multi-page static HTML/CSS/JS site (preserved under [`legacy/`](./legacy)), the project was re-architected into a modular, testable Single Page Application.
-
 ---
 
 ## Architecture & Engineering Highlights
