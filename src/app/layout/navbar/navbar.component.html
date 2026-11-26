@@ -16,11 +16,17 @@
 
     <nav class="quick-links">
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-        Overview
+        {{ 'NAV.OVERVIEW' | translate }}
       </a>
-      <a routerLink="/markets/fx-try" routerLinkActive="active">Markets</a>
-      <a routerLink="/calendar" routerLinkActive="active">Exchanges</a>
-      <a routerLink="/account" routerLinkActive="active">Account</a>
+      <a routerLink="/markets/fx-try" routerLinkActive="active">
+        {{ 'NAV.MARKETS' | translate }}
+      </a>
+      <a routerLink="/calendar" routerLinkActive="active">
+        {{ 'NAV.EXCHANGES' | translate }}
+      </a>
+      <a routerLink="/account" routerLinkActive="active">
+        {{ 'NAV.ACCOUNT' | translate }}
+      </a>
     </nav>
   </div>
 
@@ -28,7 +34,7 @@
     <input
       type="search"
       class="search-input"
-      placeholder="Search symbol or instrument (e.g. USD, Gold, Brent)..."
+      [placeholder]="'NAV.SEARCH' | translate"
       aria-label="Search market instruments"
       (input)="onSearch($event)"
     />
@@ -40,27 +46,33 @@
       class="pill-btn"
       [class.pill-btn--live]="isLive$ | async"
       (click)="toggleLive()"
-      title="Pause or resume simulated live feed"
+      title="Pause or resume live feed"
     >
       <span class="dot"></span>
-      <span>{{ (isLive$ | async) ? 'LIVE' : 'PAUSED' }}</span>
+      <span>{{ ((isLive$ | async) ? 'NAV.LIVE' : 'NAV.PAUSED') | translate }}</span>
     </button>
 
-    <button type="button" class="icon-btn" title="Trading Notepad" (click)="toggleNotepad()">
-      Notes
+    <button type="button" class="icon-btn" (click)="toggleNotepad()">
+      {{ 'NAV.NOTES' | translate }}
     </button>
 
-    <button type="button" class="icon-btn" title="Toggle Theme" (click)="toggleTheme()">
-      {{ (theme$ | async) === 'dark' ? 'Light' : 'Dark' }}
+    <button type="button" class="icon-btn" (click)="toggleLanguage()" title="Switch Language (EN/TR)">
+      {{ (lang$ | async)?.toUpperCase() }}
     </button>
 
-    <button type="button" class="icon-btn hide-sm" title="Fullscreen" (click)="toggleFullscreen()">
-      Full
+    <button type="button" class="icon-btn" (click)="toggleTheme()">
+      {{ ((theme$ | async) === 'dark' ? 'NAV.LIGHT' : 'NAV.DARK') | translate }}
+    </button>
+
+    <button type="button" class="icon-btn hide-sm" (click)="toggleFullscreen()">
+      {{ 'NAV.FULL' | translate }}
     </button>
 
     <span class="clock mono">{{ clock$ | async }}</span>
 
-    <button type="button" class="primary-btn" (click)="openAuth.emit()">Sign In</button>
+    <button type="button" class="primary-btn" (click)="openAuth.emit()">
+      {{ 'NAV.SIGN_IN' | translate }}
+    </button>
   </div>
 </header>
 
@@ -69,11 +81,11 @@
   <div class="mega-menu" role="navigation" aria-label="All sections">
     @for (section of navSections; track section.title) {
       <div class="mega-menu__col">
-        <h3>{{ section.title }}</h3>
+        <h3>{{ section.title | translate }}</h3>
         <ul>
           @for (item of section.items; track item.route) {
             <li>
-              <a [routerLink]="item.route" (click)="closeMenu()">{{ item.label }}</a>
+              <a [routerLink]="item.route" (click)="closeMenu()">{{ item.label | translate }}</a>
             </li>
           }
         </ul>

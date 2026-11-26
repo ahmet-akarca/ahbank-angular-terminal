@@ -6,10 +6,11 @@ import { MarketCategory, MarketInstrument } from '../../core/models/market.model
 import { MarketDataService } from '../../core/services/market-data.service';
 import { TradeService } from '../../core/services/trade.service';
 import { WatchlistService } from '../../core/services/watchlist.service';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 interface CategoryTab {
   readonly id: MarketCategory;
-  readonly label: string;
+  readonly labelKey: string;
 }
 
 type SortKey = 'symbol' | 'bid' | 'changePct';
@@ -17,7 +18,7 @@ type SortKey = 'symbol' | 'bid' | 'changePct';
 @Component({
   selector: 'app-markets',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, TranslatePipe],
   templateUrl: './markets.component.html',
   styleUrl: './markets.component.scss',
 })
@@ -36,11 +37,11 @@ export class MarketsComponent {
   readonly watchlistIds$ = this.watchlistService.watchlistIds$;
 
   readonly tabs: readonly CategoryTab[] = [
-    { id: 'fx-try', label: 'TRY Pairs' },
-    { id: 'fx-major', label: 'Major Pairs' },
-    { id: 'fx-cross', label: 'Cross Parities' },
-    { id: 'precious-metals', label: 'Gold (XAU & Gram)' },
-    { id: 'crypto', label: 'Crypto (BTC & ETH)' },
+    { id: 'fx-try', labelKey: 'MENU.TRY_PAIRS' },
+    { id: 'fx-major', labelKey: 'MENU.MAJOR_PAIRS' },
+    { id: 'fx-cross', labelKey: 'MENU.CROSS_PARITIES' },
+    { id: 'precious-metals', labelKey: 'MENU.GOLD' },
+    { id: 'crypto', labelKey: 'MENU.CRYPTO' },
   ];
 
   readonly activeCategory$: Observable<MarketCategory> = this.route.paramMap.pipe(

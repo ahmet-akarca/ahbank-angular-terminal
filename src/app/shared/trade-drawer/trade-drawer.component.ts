@@ -3,11 +3,12 @@ import { Component, HostListener, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MarketInstrument } from '../../core/models/market.model';
 import { TradeService } from '../../core/services/trade.service';
+import { TranslatePipe } from '../pipes/translate.pipe';
 
 @Component({
   selector: 'app-trade-drawer',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './trade-drawer.component.html',
   styleUrl: './trade-drawer.component.scss',
 })

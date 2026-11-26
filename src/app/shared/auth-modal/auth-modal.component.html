@@ -5,13 +5,13 @@
       <h2>
         @switch (mode) {
           @case ('login') {
-            Sign In to AhBank
+            {{ 'AUTH.SIGN_IN' | translate }}
           }
           @case ('register') {
-            Create Account
+            {{ 'AUTH.REGISTER' | translate }}
           }
           @case ('reset') {
-            Reset Password
+            {{ 'AUTH.RESET' | translate }}
           }
         }
       </h2>

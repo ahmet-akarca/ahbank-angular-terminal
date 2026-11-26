@@ -2,20 +2,23 @@
   <div class="status-bar__left">
     @switch (feedStatus$ | async) {
       @case ('live') {
-        <span>Live Stream: <strong>Binance WebSocket • Frankfurter (ECB) • CoinGecko</strong></span>
+        <span
+          >{{ 'DASH.LIVE_STREAM' | translate }}
+          <strong>Binance WebSocket • Frankfurter (ECB) • CoinGecko</strong></span
+        >
         @if (lastUpdated$ | async; as ts) {
-          <span class="muted">• Last tick: {{ ts }}</span>
+          <span class="muted">• {{ 'DASH.LAST_TICK' | translate }} {{ ts }}</span>
         }
       }
       @case ('loading') {
-        <span>Connecting to live market streams...</span>
+        <span>{{ 'DASH.SYNCING' | translate }}</span>
       }
       @case ('error') {
-        <span class="badge-down">Unable to reach external market APIs. Check connection.</span>
+        <span class="badge-down">{{ 'DASH.ERROR' | translate }}</span>
       }
     }
   </div>
-  <span class="muted">Auto-streaming in real time</span>
+  <span class="muted">{{ 'DASH.AUTO_STREAM' | translate }}</span>
 </div>
 
 <section class="ticker-strip" aria-label="Live market ticker">
@@ -44,19 +47,19 @@
 <div class="dashboard-grid">
   <article class="panel panel--wide">
     <header class="panel__header">
-      <h2>Spot FX &amp; Major Pairs (ECB)</h2>
-      <a routerLink="/markets/fx-try" class="panel__link">View All →</a>
+      <h2>{{ 'DASH.SPOT_FX' | translate }}</h2>
+      <a routerLink="/markets/fx-try" class="panel__link">{{ 'DASH.VIEW_ALL' | translate }}</a>
     </header>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Symbol</th>
-            <th>Instrument</th>
-            <th class="num">Bid</th>
-            <th class="num">Ask</th>
-            <th>Source</th>
-            <th>Action</th>
+            <th>{{ 'TBL.SYMBOL' | translate }}</th>
+            <th>{{ 'TBL.INSTRUMENT' | translate }}</th>
+            <th class="num">{{ 'TBL.BID' | translate }}</th>
+            <th class="num">{{ 'TBL.ASK' | translate }}</th>
+            <th>{{ 'TBL.SOURCE' | translate }}</th>
+            <th>{{ 'TBL.ACTION' | translate }}</th>
           </tr>
         </thead>
         <tbody>
@@ -68,7 +71,9 @@
               <td class="num mono">{{ item.ask | number: '1.2-4' }}</td>
               <td class="muted">{{ item.source }}</td>
               <td>
-                <button type="button" class="trade-btn" (click)="openTrade(item)">Trade</button>
+                <button type="button" class="trade-btn" (click)="openTrade(item)">
+                  {{ 'TBL.TRADE' | translate }}
+                </button>
               </td>
             </tr>
           }
@@ -79,8 +84,8 @@
 
   <article class="panel">
     <header class="panel__header">
-      <h2>My Watchlist</h2>
-      <a routerLink="/markets/fx-try" class="panel__link">Edit →</a>
+      <h2>{{ 'DASH.WATCHLIST' | translate }}</h2>
+      <a routerLink="/markets/fx-try" class="panel__link">{{ 'DASH.EDIT' | translate }}</a>
     </header>
     <ul class="exchange-list">
       @for (item of watchlist$ | async; track item.id) {
@@ -90,30 +95,34 @@
             <span class="sub"> • {{ item.bid | number: '1.2-4' }}</span>
           </div>
           <div class="watch-actions">
-            <button type="button" class="trade-btn" (click)="openTrade(item)">Trade</button>
+            <button type="button" class="trade-btn" (click)="openTrade(item)">
+              {{ 'TBL.TRADE' | translate }}
+            </button>
             <button type="button" class="unwatch-btn" title="Remove" (click)="toggleWatch(item.id)">
               ★
             </button>
           </div>
         </li>
       } @empty {
-        <li class="muted">No instruments pinned yet.</li>
+        <li class="muted">{{ 'DASH.NO_WATCH' | translate }}</li>
       }
     </ul>
   </article>
 
   <article class="panel">
     <header class="panel__header">
-      <h2>Gold &amp; Crypto (CoinGecko)</h2>
-      <a routerLink="/markets/precious-metals" class="panel__link">View All →</a>
+      <h2>{{ 'DASH.GOLD_CRYPTO' | translate }}</h2>
+      <a routerLink="/markets/precious-metals" class="panel__link">{{
+        'DASH.VIEW_ALL' | translate
+      }}</a>
     </header>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Symbol</th>
-            <th class="num">Bid</th>
-            <th class="num">24h %</th>
+            <th>{{ 'TBL.SYMBOL' | translate }}</th>
+            <th class="num">{{ 'TBL.BID' | translate }}</th>
+            <th class="num">{{ 'TBL.CHG_24' | translate }}</th>
             <th></th>
           </tr>
         </thead>
@@ -135,7 +144,9 @@
                 </span>
               </td>
               <td>
-                <button type="button" class="trade-btn" (click)="openTrade(item)">Trade</button>
+                <button type="button" class="trade-btn" (click)="openTrade(item)">
+                  {{ 'TBL.TRADE' | translate }}
+                </button>
               </td>
             </tr>
           }
@@ -146,8 +157,8 @@
 
   <article class="panel">
     <header class="panel__header">
-      <h2>Global Exchanges (Live UTC)</h2>
-      <a routerLink="/calendar" class="panel__link">Details →</a>
+      <h2>{{ 'DASH.GLOBAL_EX' | translate }}</h2>
+      <a routerLink="/calendar" class="panel__link">{{ 'DASH.DETAILS' | translate }}</a>
     </header>
     <ul class="exchange-list">
       @for (ex of exchanges$ | async; track ex.id) {
@@ -170,8 +181,8 @@
 
   <article class="panel">
     <header class="panel__header">
-      <h2>Portfolio Snapshot</h2>
-      <a routerLink="/account" class="panel__link">Account →</a>
+      <h2>{{ 'DASH.PORTFOLIO' | translate }}</h2>
+      <a routerLink="/account" class="panel__link">{{ 'NAV.ACCOUNT' | translate }} →</a>
     </header>
     <ul class="exchange-list">
       @for (asset of assets$ | async; track asset.symbol) {

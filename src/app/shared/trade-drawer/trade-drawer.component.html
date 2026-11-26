@@ -4,7 +4,7 @@
     @if (instrument$ | async; as inst) {
       <header class="drawer__header">
         <div>
-          <span class="drawer__eyebrow">ORDER TICKET</span>
+          <span class="drawer__eyebrow">{{ 'TRADE.EYEBROW' | translate }}</span>
           <h2>{{ inst.symbol }}</h2>
           <p class="drawer__sub">{{ inst.name }}</p>
         </div>

@@ -13,7 +13,7 @@ A responsive, real-time financial markets terminal built with **Angular 22**, **
   - **Live Exchange Sessions:** Computes `OPEN` / `CLOSED` statuses for `BIST`, `LSE`, `XETR`, `NYSE`, and `TSE` directly from UTC time and official trading hours.
 - **Order Execution & Portfolio State:** [`TradeService`](./src/app/core/services/trade.service.ts) validates order quantities, updates portfolio holdings and weighted average cost on `BUY` orders, rejects `SELL` orders exceeding held balances, and records transactions reactively.
 - **Modular SCSS Design System:** Tokenized Dark/Light themes ([`_tokens.scss`](./src/styles/_tokens.scss), [`_mixins.scss`](./src/styles/_mixins.scss)) persisted in `localStorage`, `tabular-nums` alignment for financial figures, and responsive CSS Grid/Flexbox layouts.
-- **Accessibility & UX:** Keyboard `Escape` support for modals and slide-over drawers, persistent Watchlist, multi-column sorting, SVG Sparkline trends, and an auto-saved Trading Notepad.
+- **Accessibility & UX:** Keyboard `Escape` support for modals and slide-over drawers, offline multi-language support (**EN / TR** persisted in `localStorage`), persistent Watchlist, multi-column sorting, SVG Sparkline trends, and an auto-saved Trading Notepad.
 
 ---
 

@@ -1,20 +1,18 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { MarketDataService } from '../../core/services/market-data.service';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-calendar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   template: `
     <section class="calendar-page">
       <header class="page-head">
         <div>
-          <h1>Global Stock Exchange Sessions</h1>
-          <p>
-            Real-time open/closed status calculated from current UTC time and official trading
-            hours.
-          </p>
+          <h1>{{ 'CAL.TITLE' | translate }}</h1>
+          <p>{{ 'CAL.SUB' | translate }}</p>
         </div>
       </header>
 

@@ -1,8 +1,8 @@
 <section class="markets-page">
   <header class="markets-page__header">
     <div>
-      <h1>Markets Explorer</h1>
-      <p>Real-time reactive quotes powered by RxJS streams. Click column headers to sort.</p>
+      <h1>{{ 'MKT.TITLE' | translate }}</h1>
+      <p>{{ 'MKT.SUB' | translate }}</p>
     </div>
   </header>
 
@@ -13,7 +13,7 @@
         class="tab"
         [class.active]="(activeCategory$ | async) === tab.id"
       >
-        {{ tab.label }}
+        {{ tab.labelKey | translate }}
       </a>
     }
   </nav>
@@ -23,13 +23,13 @@
       <thead>
         <tr>
           <th></th>
-          <th class="sortable" (click)="setSort('symbol')">Symbol ↕</th>
-          <th>Instrument</th>
-          <th class="num sortable" (click)="setSort('bid')">Bid ↕</th>
-          <th class="num">Ask</th>
-          <th class="num sortable" (click)="setSort('changePct')">Change ↕</th>
-          <th>Updated</th>
-          <th>Action</th>
+          <th class="sortable" (click)="setSort('symbol')">{{ 'TBL.SYMBOL' | translate }} ↕</th>
+          <th>{{ 'TBL.INSTRUMENT' | translate }}</th>
+          <th class="num sortable" (click)="setSort('bid')">{{ 'TBL.BID' | translate }} ↕</th>
+          <th class="num">{{ 'TBL.ASK' | translate }}</th>
+          <th class="num sortable" (click)="setSort('changePct')">{{ 'TBL.CHANGE' | translate }} ↕</th>
+          <th>{{ 'TBL.UPDATED' | translate }}</th>
+          <th>{{ 'TBL.ACTION' | translate }}</th>
         </tr>
       </thead>
       <tbody>
@@ -62,12 +62,14 @@
             </td>
             <td class="mono muted">{{ item.updatedAt }}</td>
             <td>
-              <button type="button" class="trade-btn" (click)="openTrade(item)">Trade</button>
+              <button type="button" class="trade-btn" (click)="openTrade(item)">
+                {{ 'TBL.TRADE' | translate }}
+              </button>
             </td>
           </tr>
         } @empty {
           <tr>
-            <td colspan="8" class="empty">No instruments match your current search filter.</td>
+            <td colspan="8" class="empty">{{ 'MKT.EMPTY' | translate }}</td>
           </tr>
         }
       </tbody>

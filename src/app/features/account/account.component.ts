@@ -1,28 +1,29 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { TradeService } from '../../core/services/trade.service';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-account',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   template: `
     <section class="account-page">
       <header class="page-head">
-        <h1>Account &amp; Portfolio Activity</h1>
-        <p>Live holdings and order execution history.</p>
+        <h1>{{ 'ACC.TITLE' | translate }}</h1>
+        <p>{{ 'ACC.SUB' | translate }}</p>
       </header>
 
       <div class="grid">
         <article class="card">
-          <h2>Portfolio Balances</h2>
+          <h2>{{ 'ACC.BALANCES' | translate }}</h2>
           <table>
             <thead>
               <tr>
-                <th>Asset</th>
-                <th>Name</th>
-                <th class="num">Balance</th>
-                <th class="num">Avg. Cost</th>
+                <th>{{ 'ACC.ASSET' | translate }}</th>
+                <th>{{ 'ACC.NAME' | translate }}</th>
+                <th class="num">{{ 'ACC.BALANCE' | translate }}</th>
+                <th class="num">{{ 'ACC.AVG_COST' | translate }}</th>
               </tr>
             </thead>
             <tbody>

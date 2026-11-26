@@ -1,22 +1,23 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { NotepadService } from '../../core/services/notepad.service';
+import { TranslatePipe } from '../pipes/translate.pipe';
 
 @Component({
   selector: 'app-notepad-drawer',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   template: `
     @if (isOpen$ | async) {
       <aside class="notepad-card" aria-label="Trading notepad">
         <header class="notepad-card__header">
-          <span>Trading Notepad</span>
+          <span>{{ 'NOTE.TITLE' | translate }}</span>
           <button type="button" (click)="close()" aria-label="Close notepad">×</button>
         </header>
         <textarea
           [value]="(note$ | async) ?? ''"
           (input)="onInput($event)"
-          placeholder="Write your market observations or price alerts here (auto-saved)..."
+          [placeholder]="'NOTE.PLACEHOLDER' | translate"
         ></textarea>
       </aside>
     }

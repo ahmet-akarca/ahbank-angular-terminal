@@ -5,12 +5,13 @@ import { MarketInstrument } from '../../core/models/market.model';
 import { MarketDataService } from '../../core/services/market-data.service';
 import { TradeService } from '../../core/services/trade.service';
 import { WatchlistService } from '../../core/services/watchlist.service';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { SparklineComponent } from '../../shared/sparkline/sparkline.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink, SparklineComponent],
+  imports: [CommonModule, RouterLink, SparklineComponent, TranslatePipe],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })
