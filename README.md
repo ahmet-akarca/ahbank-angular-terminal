@@ -1,59 +1,32 @@
-# MarsNeo
+# AhBank Financial Markets Terminal
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+A modern, responsive financial markets terminal built with **Angular 22**, **TypeScript (strict mode)**, **Sass (SCSS)**, **RxJS**, and **Vitest**.
 
-## Development server
+> Legacy static HTML/CSS/JS prototype files are preserved under [`legacy/`](./legacy) for reference.
 
-To start a local development server, run:
+## Key Features
 
-```bash
-ng serve
-```
+- **Component-Based Architecture & Lazy Routing:** Standalone Angular components for Dashboard (`/`), Markets Explorer (`/markets/:category`), Economic Calendar & Global Exchanges (`/calendar`), Account & Portfolio (`/account`), and Corporate/Legal (`/legal/:section`).
+- **Real-Time Market Feeds (RxJS + HttpClient):** `MarketDataService` fetches live ECB FX rates from the Frankfurter API and live Gold (`PAX Gold`) & Crypto (`BTC`, `ETH`) quotes from CoinGecko, plus real UTC-based global exchange session statuses (`BIST`, `LSE`, `XETR`, `NYSE`, `TSE`).
+- **Order Execution Drawer:** `TradeService` and `TradeDrawerComponent` calculate buy/sell totals accurately and update transaction history reactively.
+- **Modern Design System (SCSS):** Tokenized Dark/Light themes persisted via `localStorage`, tabular numerals for financial figures, and responsive CSS Grid/Flexbox layouts.
+- **Trading Notepad & Auth Modal:** Auto-saved `localStorage` notepad and reactive-form authentication modal.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Getting Started
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open `http://localhost:4200/` in your browser.
+
+## Build & Test
 
 ```bash
-ng generate --help
+# Production build
+npm run build
+
+# Unit & integration tests (Vitest)
+npm test -- --watch=false
 ```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
