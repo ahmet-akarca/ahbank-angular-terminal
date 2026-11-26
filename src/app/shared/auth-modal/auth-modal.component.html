@@ -4,9 +4,15 @@
     <header class="modal__header">
       <h2>
         @switch (mode) {
-          @case ('login') { Sign In to MarsNeo }
-          @case ('register') { Create Account }
-          @case ('reset') { Reset Password }
+          @case ('login') {
+            Sign In to AhBank
+          }
+          @case ('register') {
+            Create Account
+          }
+          @case ('reset') {
+            Reset Password
+          }
         }
       </h2>
       <button type="button" class="close-btn" (click)="close()">×</button>
@@ -46,9 +52,15 @@
 
       <button type="submit" class="submit-btn">
         @switch (mode) {
-          @case ('login') { Sign In }
-          @case ('register') { Create Account }
-          @case ('reset') { Send Reset Link }
+          @case ('login') {
+            Sign In
+          }
+          @case ('register') {
+            Create Account
+          }
+          @case ('reset') {
+            Send Reset Link
+          }
         }
       </button>
     </form>

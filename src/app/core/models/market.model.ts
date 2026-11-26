@@ -1,17 +1,6 @@
-export type MarketCategory =
-  | 'spot-fx'
-  | 'spot-gold'
-  | 'spot-parity'
-  | 'spot-index'
-  | 'free-fx'
-  | 'free-gold'
-  | 'commodity-metal'
-  | 'commodity-energy'
-  | 'commodity-agri'
-  | 'bank-rates'
-  | 'cb-fx';
+export type MarketCategory = 'fx-try' | 'fx-major' | 'fx-cross' | 'precious-metals' | 'crypto';
 
-export type PriceDirection = 'up' | 'down' | 'flat';
+export type FeedStatus = 'loading' | 'live' | 'error';
 
 export interface MarketInstrument {
   readonly id: string;
@@ -21,21 +10,8 @@ export interface MarketInstrument {
   readonly bid: number;
   readonly ask: number;
   readonly changePct: number;
-  readonly direction: PriceDirection;
+  readonly source: 'Frankfurter' | 'CoinGecko' | 'Binance WS';
   readonly updatedAt: string;
-}
-
-export interface EconomicEvent {
-  readonly id: string;
-  readonly country: string;
-  readonly countryCode: string;
-  readonly title: string;
-  readonly impact: 1 | 2 | 3;
-  readonly actual: string;
-  readonly previous: string;
-  readonly forecast: string;
-  readonly time: string;
-  readonly status: 'released' | 'upcoming';
 }
 
 export interface ExchangeSession {
@@ -73,5 +49,4 @@ export interface NavSection {
 export interface NavItem {
   readonly label: string;
   readonly route: string;
-  readonly queryParams?: Record<string, string>;
 }

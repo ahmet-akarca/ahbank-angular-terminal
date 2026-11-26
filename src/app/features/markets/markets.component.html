@@ -1,0 +1,76 @@
+<section class="markets-page">
+  <header class="markets-page__header">
+    <div>
+      <h1>Markets Explorer</h1>
+      <p>Real-time reactive quotes powered by RxJS streams. Click column headers to sort.</p>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Market categories">
+    @for (tab of tabs; track tab.id) {
+      <a
+        [routerLink]="['/markets', tab.id]"
+        class="tab"
+        [class.active]="(activeCategory$ | async) === tab.id"
+      >
+        {{ tab.label }}
+      </a>
+    }
+  </nav>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th class="sortable" (click)="setSort('symbol')">Symbol ↕</th>
+          <th>Instrument</th>
+          <th class="num sortable" (click)="setSort('bid')">Bid ↕</th>
+          <th class="num">Ask</th>
+          <th class="num sortable" (click)="setSort('changePct')">Change ↕</th>
+          <th>Updated</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @let watched = (watchlistIds$ | async) ?? [];
+        @for (item of instruments$ | async; track item.id) {
+          <tr>
+            <td>
+              <button
+                type="button"
+                class="star-btn"
+                [class.watched]="watched.includes(item.id)"
+                (click)="toggleWatch(item.id)"
+                aria-label="Toggle watchlist"
+              >
+                ★
+              </button>
+            </td>
+            <td class="symbol">{{ item.symbol }}</td>
+            <td class="muted">{{ item.name }}</td>
+            <td class="num mono">{{ item.bid | number: '1.2-4' }}</td>
+            <td class="num mono">{{ item.ask | number: '1.2-4' }}</td>
+            <td class="num">
+              <span
+                class="pill"
+                [class.badge-up]="item.changePct >= 0"
+                [class.badge-down]="item.changePct < 0"
+              >
+                {{ item.changePct >= 0 ? '+' : '' }}{{ item.changePct | number: '1.2-2' }}%
+              </span>
+            </td>
+            <td class="mono muted">{{ item.updatedAt }}</td>
+            <td>
+              <button type="button" class="trade-btn" (click)="openTrade(item)">Trade</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="empty">No instruments match your current search filter.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,238 @@
+@use '../../../styles/mixins' as *;
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.ticker-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.ticker-card {
+  @include card-surface;
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+
+  &:hover {
+    border-color: var(--brand-accent);
+    transform: translateY(-1px);
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.35rem;
+  }
+
+  &__symbol {
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  &__badge {
+    font-size: 0.72rem;
+    padding: 0.12rem 0.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__price {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+
+  @include respond-to(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-to(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  @include card-surface;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  &--wide {
+    grid-column: span 2;
+
+    @include respond-to(md) {
+      grid-column: span 1;
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+  }
+
+  &__link {
+    font-size: 0.8rem;
+    color: var(--brand-accent);
+    font-weight: 500;
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+
+  th {
+    text-align: left;
+    color: var(--text-muted);
+    font-weight: 500;
+    padding: 0.45rem 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  td {
+    padding: 0.55rem 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .num {
+    text-align: right;
+  }
+}
+
+.symbol {
+  font-weight: 600;
+}
+
+.muted,
+.sub {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.trade-btn {
+  padding: 0.28rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--brand-accent);
+    color: var(--brand-accent);
+  }
+}
+
+.watch-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.unwatch-btn {
+  background: transparent;
+  border: none;
+  color: var(--warning);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.event-list,
+.exchange-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.event-list li {
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.event-list__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+}
+
+.country-tag {
+  font-weight: 700;
+  color: var(--brand-accent);
+}
+
+.event-list__title {
+  font-weight: 500;
+  font-size: 0.86rem;
+}
+
+.event-list__vals {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.exchange-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}

@@ -71,7 +71,9 @@
     font-size: 0.85rem;
     font-weight: 500;
     color: var(--text-secondary);
-    transition: background-color 0.15s, color 0.15s;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
 
     &:hover,
     &.active {
@@ -110,7 +112,9 @@
   font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
-  transition: border-color 0.15s, background-color 0.15s;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
 
   &:hover {
     background-color: var(--bg-hover);

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, HostListener, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MarketInstrument } from '../../core/models/market.model';
 import { TradeService } from '../../core/services/trade.service';
@@ -46,5 +46,10 @@ export class TradeDrawerComponent {
   close(): void {
     this.confirmationMessage = '';
     this.tradeService.closeTradeDrawer();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.close();
   }
 }

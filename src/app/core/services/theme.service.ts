@@ -3,7 +3,7 @@ import { BehaviorSubject } from 'rxjs';
 
 export type AppTheme = 'dark' | 'light';
 
-const THEME_STORAGE_KEY = 'marsneo_theme';
+const THEME_STORAGE_KEY = 'ahbank_theme';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, Output, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 type AuthMode = 'login' | 'register' | 'reset';
@@ -38,7 +38,7 @@ export class AuthModalComponent {
       return;
     }
     const labels: Record<AuthMode, string> = {
-      login: 'Signed in to MarsNeo Terminal (demo session).',
+      login: 'Signed in to AhBank Terminal (demo session).',
       register: 'Account registration submitted (demo mode).',
       reset: 'Password reset instructions sent to your email (demo mode).',
     };
@@ -48,5 +48,12 @@ export class AuthModalComponent {
   close(): void {
     this.statusMessage = '';
     this.closed.emit();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.open) {
+      this.close();
+    }
   }
 }

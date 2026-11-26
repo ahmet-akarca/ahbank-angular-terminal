@@ -31,37 +31,32 @@ export class NavbarComponent {
 
   readonly navSections: readonly NavSection[] = [
     {
-      title: 'Spot Markets',
+      title: 'Foreign Exchange (ECB)',
       items: [
-        { label: 'FX Rates', route: '/markets/spot-fx' },
-        { label: 'Gold & Silver', route: '/markets/spot-gold' },
-        { label: 'FX Parities', route: '/markets/spot-parity' },
-        { label: 'Indices', route: '/markets/spot-index' },
+        { label: 'TRY Pairs', route: '/markets/fx-try' },
+        { label: 'Major Pairs', route: '/markets/fx-major' },
+        { label: 'Cross Parities', route: '/markets/fx-cross' },
       ],
     },
     {
-      title: 'Free Market & Banks',
+      title: 'Metals & Digital Assets',
       items: [
-        { label: 'Free Market FX', route: '/markets/free-fx' },
-        { label: 'Free Market Gold', route: '/markets/free-gold' },
-        { label: 'Bank Counter Rates', route: '/markets/bank-rates' },
-        { label: 'CBRT Indicative', route: '/markets/cb-fx' },
+        { label: 'Gold (XAU & Gram)', route: '/markets/precious-metals' },
+        { label: 'Crypto (BTC & ETH)', route: '/markets/crypto' },
       ],
     },
     {
-      title: 'Commodities',
+      title: 'Sessions & Account',
       items: [
-        { label: 'Metals', route: '/markets/commodity-metal' },
-        { label: 'Energy', route: '/markets/commodity-energy' },
-        { label: 'Agriculture', route: '/markets/commodity-agri' },
-      ],
-    },
-    {
-      title: 'Global & Corporate',
-      items: [
-        { label: 'Economic Calendar', route: '/calendar' },
+        { label: 'Global Exchanges', route: '/calendar' },
         { label: 'Account & Portfolio', route: '/account' },
-        { label: 'Corporate & Legal', route: '/legal/corporate' },
+      ],
+    },
+    {
+      title: 'Corporate',
+      items: [
+        { label: 'About AhBank', route: '/legal/corporate' },
+        { label: 'Terms & Privacy', route: '/legal/terms' },
       ],
     },
   ];

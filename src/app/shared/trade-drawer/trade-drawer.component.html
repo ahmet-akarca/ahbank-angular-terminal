@@ -12,18 +12,10 @@
       </header>
 
       <div class="side-tabs">
-        <button
-          type="button"
-          [class.active-buy]="side === 'BUY'"
-          (click)="side = 'BUY'"
-        >
+        <button type="button" [class.active-buy]="side === 'BUY'" (click)="side = 'BUY'">
           BUY ({{ inst.ask }})
         </button>
-        <button
-          type="button"
-          [class.active-sell]="side === 'SELL'"
-          (click)="side = 'SELL'"
-        >
+        <button type="button" [class.active-sell]="side === 'SELL'" (click)="side = 'SELL'">
           SELL ({{ inst.bid }})
         </button>
       </div>
@@ -42,14 +34,7 @@
 
         <label>
           <span>Quantity</span>
-          <input
-            type="number"
-            name="amount"
-            min="0.01"
-            step="any"
-            [(ngModel)]="amount"
-            required
-          />
+          <input type="number" name="amount" min="0.01" step="any" [(ngModel)]="amount" required />
         </label>
 
         <div class="summary-box">

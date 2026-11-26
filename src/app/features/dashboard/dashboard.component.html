@@ -1,0 +1,188 @@
+<div class="status-bar">
+  <div class="status-bar__left">
+    @switch (feedStatus$ | async) {
+      @case ('live') {
+        <span>Live Stream: <strong>Binance WebSocket • Frankfurter (ECB) • CoinGecko</strong></span>
+        @if (lastUpdated$ | async; as ts) {
+          <span class="muted">• Last tick: {{ ts }}</span>
+        }
+      }
+      @case ('loading') {
+        <span>Connecting to live market streams...</span>
+      }
+      @case ('error') {
+        <span class="badge-down">Unable to reach external market APIs. Check connection.</span>
+      }
+    }
+  </div>
+  <span class="muted">Auto-streaming in real time</span>
+</div>
+
+<section class="ticker-strip" aria-label="Live market ticker">
+  @for (item of ticker$ | async; track item.id) {
+    <button type="button" class="ticker-card" (click)="openTrade(item)">
+      <div class="ticker-card__top">
+        <span class="ticker-card__symbol">{{ item.symbol }}</span>
+        <span
+          class="ticker-card__badge"
+          [class.badge-up]="item.changePct >= 0"
+          [class.badge-down]="item.changePct < 0"
+        >
+          {{ item.changePct >= 0 ? '+' : '' }}{{ item.changePct | number: '1.2-2' }}%
+        </span>
+      </div>
+      <div class="ticker-card__bottom">
+        <div class="ticker-card__price mono">
+          {{ item.bid | number: '1.2-4' }} / {{ item.ask | number: '1.2-4' }}
+        </div>
+        <app-sparkline [positive]="item.changePct >= 0" [seed]="$index + 1"></app-sparkline>
+      </div>
+    </button>
+  }
+</section>
+
+<div class="dashboard-grid">
+  <article class="panel panel--wide">
+    <header class="panel__header">
+      <h2>Spot FX &amp; Major Pairs (ECB)</h2>
+      <a routerLink="/markets/fx-try" class="panel__link">View All →</a>
+    </header>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Instrument</th>
+            <th class="num">Bid</th>
+            <th class="num">Ask</th>
+            <th>Source</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of fxAndParities$ | async; track item.id) {
+            <tr>
+              <td class="symbol">{{ item.symbol }}</td>
+              <td class="muted">{{ item.name }}</td>
+              <td class="num mono">{{ item.bid | number: '1.2-4' }}</td>
+              <td class="num mono">{{ item.ask | number: '1.2-4' }}</td>
+              <td class="muted">{{ item.source }}</td>
+              <td>
+                <button type="button" class="trade-btn" (click)="openTrade(item)">Trade</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="panel">
+    <header class="panel__header">
+      <h2>My Watchlist</h2>
+      <a routerLink="/markets/fx-try" class="panel__link">Edit →</a>
+    </header>
+    <ul class="exchange-list">
+      @for (item of watchlist$ | async; track item.id) {
+        <li>
+          <div>
+            <strong>{{ item.symbol }}</strong>
+            <span class="sub"> • {{ item.bid | number: '1.2-4' }}</span>
+          </div>
+          <div class="watch-actions">
+            <button type="button" class="trade-btn" (click)="openTrade(item)">Trade</button>
+            <button type="button" class="unwatch-btn" title="Remove" (click)="toggleWatch(item.id)">
+              ★
+            </button>
+          </div>
+        </li>
+      } @empty {
+        <li class="muted">No instruments pinned yet.</li>
+      }
+    </ul>
+  </article>
+
+  <article class="panel">
+    <header class="panel__header">
+      <h2>Gold &amp; Crypto (CoinGecko)</h2>
+      <a routerLink="/markets/precious-metals" class="panel__link">View All →</a>
+    </header>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th class="num">Bid</th>
+            <th class="num">24h %</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of metalsAndCrypto$ | async; track item.id) {
+            <tr>
+              <td>
+                <div class="symbol">{{ item.symbol }}</div>
+                <div class="sub">{{ item.name }}</div>
+              </td>
+              <td class="num mono">{{ item.bid | number: '1.2-2' }}</td>
+              <td class="num">
+                <span
+                  class="pill"
+                  [class.badge-up]="item.changePct >= 0"
+                  [class.badge-down]="item.changePct < 0"
+                >
+                  {{ item.changePct >= 0 ? '+' : '' }}{{ item.changePct | number: '1.2-2' }}%
+                </span>
+              </td>
+              <td>
+                <button type="button" class="trade-btn" (click)="openTrade(item)">Trade</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="panel">
+    <header class="panel__header">
+      <h2>Global Exchanges (Live UTC)</h2>
+      <a routerLink="/calendar" class="panel__link">Details →</a>
+    </header>
+    <ul class="exchange-list">
+      @for (ex of exchanges$ | async; track ex.id) {
+        <li>
+          <div>
+            <strong>{{ ex.code }}</strong>
+            <span class="sub"> • {{ ex.city }} ({{ ex.hours }})</span>
+          </div>
+          <span
+            class="pill"
+            [class.badge-up]="ex.status === 'open'"
+            [class.badge-down]="ex.status === 'closed'"
+          >
+            {{ ex.status | uppercase }}
+          </span>
+        </li>
+      }
+    </ul>
+  </article>
+
+  <article class="panel">
+    <header class="panel__header">
+      <h2>Portfolio Snapshot</h2>
+      <a routerLink="/account" class="panel__link">Account →</a>
+    </header>
+    <ul class="exchange-list">
+      @for (asset of assets$ | async; track asset.symbol) {
+        <li>
+          <div>
+            <strong>{{ asset.symbol }}</strong>
+            <span class="sub"> • {{ asset.name }}</span>
+          </div>
+          <span class="mono">{{ asset.balance | number: '1.2-2' }}</span>
+        </li>
+      }
+    </ul>
+  </article>
+</div>

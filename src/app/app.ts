@@ -1,12 +1,23 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { NavbarComponent } from './layout/navbar/navbar.component';
+import { AuthModalComponent } from './shared/auth-modal/auth-modal.component';
+import { NotepadDrawerComponent } from './shared/notepad-drawer/notepad-drawer.component';
+import { TradeDrawerComponent } from './shared/trade-drawer/trade-drawer.component';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.scss',
+  standalone: true,
+  imports: [
+    RouterOutlet,
+    NavbarComponent,
+    TradeDrawerComponent,
+    NotepadDrawerComponent,
+    AuthModalComponent,
+  ],
   templateUrl: './app.html',
+  styleUrl: './app.scss',
 })
 export class App {
-  protected readonly title = signal('mars-neo');
+  isAuthOpen = false;
 }

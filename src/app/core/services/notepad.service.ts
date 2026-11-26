@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
-const NOTE_STORAGE_KEY = 'marsneo_saved_note';
+const NOTE_STORAGE_KEY = 'ahbank_saved_note';
 
 @Injectable({ providedIn: 'root' })
 export class NotepadService {
