@@ -1,0 +1,81 @@
+@if (isOpen$ | async) {
+  <div class="drawer-backdrop" (click)="close()"></div>
+  <aside class="drawer" aria-label="Trade execution panel">
+    @if (instrument$ | async; as inst) {
+      <header class="drawer__header">
+        <div>
+          <span class="drawer__eyebrow">ORDER TICKET</span>
+          <h2>{{ inst.symbol }}</h2>
+          <p class="drawer__sub">{{ inst.name }}</p>
+        </div>
+        <button type="button" class="close-btn" aria-label="Close" (click)="close()">×</button>
+      </header>
+
+      <div class="side-tabs">
+        <button
+          type="button"
+          [class.active-buy]="side === 'BUY'"
+          (click)="side = 'BUY'"
+        >
+          BUY ({{ inst.ask }})
+        </button>
+        <button
+          type="button"
+          [class.active-sell]="side === 'SELL'"
+          (click)="side = 'SELL'"
+        >
+          SELL ({{ inst.bid }})
+        </button>
+      </div>
+
+      <form class="drawer__form" (ngSubmit)="submitOrder(inst)">
+        <label>
+          <span>Settlement Account</span>
+          <select [(ngModel)]="selectedAccount" name="account">
+            @for (asset of assets$ | async; track asset.symbol) {
+              <option [value]="asset.symbol + ' Account'">
+                {{ asset.symbol }} ({{ asset.balance | number: '1.2-2' }})
+              </option>
+            }
+          </select>
+        </label>
+
+        <label>
+          <span>Quantity</span>
+          <input
+            type="number"
+            name="amount"
+            min="0.01"
+            step="any"
+            [(ngModel)]="amount"
+            required
+          />
+        </label>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>Execution Rate</span>
+            <strong class="mono">{{ side === 'BUY' ? inst.ask : inst.bid }}</strong>
+          </div>
+          <div class="summary-row">
+            <span>Estimated Total</span>
+            <strong class="mono">{{ getTotal(inst) | number: '1.2-2' }}</strong>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [class.submit-btn--sell]="side === 'SELL'"
+          [disabled]="getTotal(inst) <= 0"
+        >
+          Confirm {{ side }} Order
+        </button>
+      </form>
+
+      @if (confirmationMessage) {
+        <div class="toast" role="status">{{ confirmationMessage }}</div>
+      }
+    }
+  </aside>
+}

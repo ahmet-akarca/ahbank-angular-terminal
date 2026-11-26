@@ -1,0 +1,108 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 70;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, calc(100vw - 2rem));
+  z-index: 71;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+}
+
+.close-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  margin-bottom: 1.15rem;
+
+  button {
+    padding: 0.45rem;
+    border-radius: 7px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface-elevated);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    cursor: pointer;
+
+    &.active {
+      background: var(--brand-primary);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+}
+
+.modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  input {
+    padding: 0.58rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-app);
+    color: var(--text-primary);
+  }
+}
+
+.submit-btn {
+  margin-top: 0.35rem;
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: none;
+  background: var(--brand-accent);
+  color: #090d12;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.status-msg {
+  margin: 1rem 0 0;
+  padding: 0.65rem;
+  border-radius: 8px;
+  background: var(--positive-bg);
+  color: var(--positive);
+  font-size: 0.85rem;
+}

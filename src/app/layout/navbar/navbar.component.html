@@ -1,0 +1,83 @@
+<header class="navbar">
+  <div class="navbar__left">
+    <button
+      type="button"
+      class="icon-btn"
+      aria-label="Toggle navigation menu"
+      (click)="toggleMenu()"
+    >
+      <span class="hamburger" [class.open]="isMenuOpen"></span>
+    </button>
+
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <span class="brand__mark">MARS<span class="brand__accent">NEO</span></span>
+      <span class="brand__tag">TERMINAL</span>
+    </a>
+
+    <nav class="quick-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Overview
+      </a>
+      <a routerLink="/markets/spot-fx" routerLinkActive="active">Markets</a>
+      <a routerLink="/calendar" routerLinkActive="active">Calendar</a>
+      <a routerLink="/account" routerLinkActive="active">Account</a>
+    </nav>
+  </div>
+
+  <div class="navbar__center">
+    <input
+      type="search"
+      class="search-input"
+      placeholder="Search symbol or instrument (e.g. USD, Gold, Brent)..."
+      aria-label="Search market instruments"
+      (input)="onSearch($event)"
+    />
+  </div>
+
+  <div class="navbar__right">
+    <button
+      type="button"
+      class="pill-btn"
+      [class.pill-btn--live]="isLive$ | async"
+      (click)="toggleLive()"
+      title="Pause or resume simulated live feed"
+    >
+      <span class="dot"></span>
+      <span>{{ (isLive$ | async) ? 'LIVE' : 'PAUSED' }}</span>
+    </button>
+
+    <button type="button" class="icon-btn" title="Trading Notepad" (click)="toggleNotepad()">
+      Notes
+    </button>
+
+    <button type="button" class="icon-btn" title="Toggle Theme" (click)="toggleTheme()">
+      {{ (theme$ | async) === 'dark' ? 'Light' : 'Dark' }}
+    </button>
+
+    <button type="button" class="icon-btn hide-sm" title="Fullscreen" (click)="toggleFullscreen()">
+      Full
+    </button>
+
+    <span class="clock mono">{{ clock$ | async }}</span>
+
+    <button type="button" class="primary-btn" (click)="openAuth.emit()">Sign In</button>
+  </div>
+</header>
+
+@if (isMenuOpen) {
+  <div class="mega-backdrop" (click)="closeMenu()"></div>
+  <div class="mega-menu" role="navigation" aria-label="All sections">
+    @for (section of navSections; track section.title) {
+      <div class="mega-menu__col">
+        <h3>{{ section.title }}</h3>
+        <ul>
+          @for (item of section.items; track item.route) {
+            <li>
+              <a [routerLink]="item.route" (click)="closeMenu()">{{ item.label }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+}
